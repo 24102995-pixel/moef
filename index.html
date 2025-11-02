@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đồ ăn Việt Nam</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body onload="initGallery()">
+  <h1>Ngon</h1>
+
+  <div id="the1">
+    <figure><img src="pho.jpeg" alt="pho" /></figure>
+    <figure><img src="buncha.jpg" alt="banh mi " /></figure>
+    <figure><img src="salad.jpg" alt="salad" /></figure>
+    <figure><img src="buncha.jpg" alt="bun cha" /></figure>
+    <figure><img src="comtam.jpg" alt="com tam" /></figure>
+    <figure><img src="goicuan.jpg" alt="goi cuan" /></figure>
+  </div>
+
+  <script>
+    function addTabIndex() {
+      const figures = document.querySelectorAll("figure");
+      for (let i= 0; i<figures.length; i++) {
+        figures[i].setAttribute("tabindex", "0");
+      }
+      console.log("tabindex added to all figures");
+    }
+
+    function initGallery() {
+      addTabIndex();
+      const figures = document.querySelectorAll("figure");
+
+      figures.forEach(fig => {
+        fig.addEventListener("mouseover", () => {
+          fig.classList.add("hovered");
+        });
+        fig.addEventListener("mouseleave", () => {
+          fig.classList.remove("hovered");
+        });
+        fig.addEventListener("focus", () => {
+          fig.classList.add("hovered");
+        });
+        fig.addEventListener("blur", () => {
+          fig.classList.remove("hovered");
+        });
+      });
+      console.log("Gallery loaded and events added");
+    }
+  </script>
+</body>
+</html>
